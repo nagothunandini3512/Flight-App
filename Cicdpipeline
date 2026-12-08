@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v2)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v3)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: frontend (frontend) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -43,7 +43,7 @@ pipeline {
 
   post {
     always {
-      echo "Completed frontend on branch main (Config v2)"
+      echo "Completed frontend on branch main (Config v3)"
     }
   }
 }
