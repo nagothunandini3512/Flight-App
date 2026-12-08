@@ -1,0 +1,49 @@
+// ============================================================================
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
+// Command Templates: inline-commands.json (Direct Inline CLI Execution)
+// Pipeline: frontend (frontend) | Mode: Multibranch | Branch: main
+// ============================================================================
+
+pipeline {
+  agent {
+    label 'python-agent-3-12'
+  }
+
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+    timeout(time: 60, unit: 'MINUTES')
+  }
+
+  environment {
+    APP_ENV = "production"
+    PIPELINE_NAME = "frontend"
+    PIPELINE_MODE = "Multibranch"
+    TARGET_BRANCH = "main"
+    APP_LANGUAGE = "Java"
+    BUILD_TOOL = "Maven"
+    RUNTIME_VERSION = "21"
+    DEPLOY_ENV = "Production US-East"
+    DOCKER_IMAGE_TAG = "main-${BUILD_NUMBER}"
+  }
+
+  stages {
+    // Branch Stage for "main"
+    stage('Build') {
+      steps {
+        // Step: Python Dependency Installation (PythonDependencyInstall)
+        container('python') {
+          dir('frontend/') {
+            sh 'pip install -r requirements.txt'
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      echo "Completed frontend on branch main (Config v1)"
+    }
+  }
+}
