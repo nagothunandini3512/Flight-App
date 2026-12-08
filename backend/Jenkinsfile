@@ -1,0 +1,49 @@
+// ============================================================================
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
+// Command Templates: inline-commands.json (Direct Inline CLI Execution)
+// Pipeline: backend-pipeline (backend_pipeline) | Mode: Multibranch | Branch: main
+// ============================================================================
+
+pipeline {
+  agent {
+    label 'python-agent-3-10-5'
+  }
+
+  options {
+    timestamps()
+    disableConcurrentBuilds()
+    timeout(time: 60, unit: 'MINUTES')
+  }
+
+  environment {
+    APP_ENV = "production"
+    PIPELINE_NAME = "backend-pipeline"
+    PIPELINE_MODE = "Multibranch"
+    TARGET_BRANCH = "main"
+    APP_LANGUAGE = "Python"
+    BUILD_TOOL = "pip"
+    RUNTIME_VERSION = "3.11"
+    DEPLOY_ENV = "Production US-East"
+    DOCKER_IMAGE_TAG = "main-${BUILD_NUMBER}"
+  }
+
+  stages {
+    // Branch Stage for "main"
+    stage('Build') {
+      steps {
+        // Step: Python Dependency Installation (PythonDependencyInstall)
+        container('python') {
+          dir('backend') {
+            sh 'pip install -r requirements.txt'
+          }
+        }
+      }
+    }
+  }
+
+  post {
+    always {
+      echo "Completed backend-pipeline on branch main (Config v1)"
+    }
+  }
+}
