@@ -1,12 +1,16 @@
 // ============================================================================
 // Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
-// Pipeline: backend-pipeline (backend_pipeline) | Mode: Multibranch | Branch: main
+// Pipeline: dynamic-agent (dynamic_agent) | Mode: Multibranch | Branch: main
 // ============================================================================
 
 pipeline {
   agent {
-    label 'python-agent-3-10-5'
+    label 'python-agent-3-11'
+  }
+
+  tools {
+    maven 'maven3'
   }
 
   options {
@@ -17,7 +21,7 @@ pipeline {
 
   environment {
     APP_ENV = "production"
-    PIPELINE_NAME = "backend-pipeline"
+    PIPELINE_NAME = "dynamic-agent"
     PIPELINE_MODE = "Multibranch"
     TARGET_BRANCH = "main"
     APP_LANGUAGE = "Python"
@@ -39,11 +43,21 @@ pipeline {
         }
       }
     }
+
+    // Branch Stage for "main"
+    stage('Build') {
+      steps {
+        // Step: Maven Build (MavenBuild)
+        dir('backend') {
+          sh 'mvn clean test package'
+        }
+      }
+    }
   }
 
   post {
     always {
-      echo "Completed backend-pipeline on branch main (Config v1)"
+      echo "Completed dynamic-agent on branch main (Config v1)"
     }
   }
 }
