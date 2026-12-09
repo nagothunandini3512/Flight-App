@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v6)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v7)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: frontend (frontend) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -100,7 +100,7 @@ spec:
         container('sonar-scanner') {
           dir('frontend') {
             withSonarQubeEnv('sonar-server') {
-              sh 'sonar-scanner -Dsonar.projectKey=frontend -Dsonar.projectName="frontend" -Dsonar.sources=src/ -Dsonar.python.coverage.reportPaths=coverage/lcov.info'
+              sh 'sonar-scanner -Dsonar.projectKey=my-service-key -Dsonar.projectName="My Service" -Dsonar.sources=src/ -Dsonar.javascript.lcov.reportPaths=coverage/lcov.info'
             }
           }
         }
@@ -186,7 +186,7 @@ spec:
 
   post {
     always {
-      echo "Completed frontend on branch main (Config v6)"
+      echo "Completed frontend on branch main (Config v7)"
     }
   }
 }
