@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v6)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v7)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: python-test (python_test) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -123,7 +123,7 @@ python manage.py test
 
   post {
     always {
-      echo "Completed python-test on branch main (Config v6)"
+      echo "Completed python-test on branch main (Config v7)"
     }
   }
 }
