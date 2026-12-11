@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v11)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v12)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: frontend (frontend) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -168,13 +168,13 @@ spec:
       steps {
         // Step: Docker Push (DockerPush)
         container('kaniko') {
-          withCredentials([usernamePassword(credentialsId: 'harbor-robot-sub-726208eefc', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+          withCredentials([usernamePassword(credentialsId: '<harbor-robot-credentials>', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
             sh '''
               mkdir -p /kaniko/.docker
               trap 'rm -f /kaniko/.docker/config.json' EXIT
               AUTH=$(printf '%s:%s' "$DOCKER_USER" "$DOCKER_PASS" | base64 | tr -d '\n')
               printf '{"auths":{"%s":{"auth":"%s"}}}\n' "10.0.1.18:30083" "$AUTH" > /kaniko/.docker/config.json
-              /kaniko/executor --dockerfile=frontend/Dockerfile --context=frontend --cache=true --destination=10.0.1.18:30083/ci-sub-726208eefc/frontend:1.0 --insecure
+              /kaniko/executor --dockerfile=frontend/Dockerfile --context=frontend --cache=true --destination=10.0.1.18:30083/<harbor-project>/frontend:1.0
             '''
           }
         }
@@ -184,7 +184,7 @@ spec:
 
   post {
     always {
-      echo "Completed frontend on branch main (Config v11)"
+      echo "Completed frontend on branch main (Config v12)"
     }
   }
 }
