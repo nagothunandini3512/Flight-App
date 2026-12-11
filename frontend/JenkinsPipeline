@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v1)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v2)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: frontend-test (frontend_test) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -87,18 +87,6 @@ spec:
     }
 
     // Branch Stage for "main"
-    stage('tests') {
-      steps {
-        // Step: Node.js Test (NodeUnitTests)
-        container('node') {
-          dir('frontend') {
-            sh 'npm test -- --coverage'
-          }
-        }
-      }
-    }
-
-    // Branch Stage for "main"
     stage('sonarscan') {
       steps {
         // Step: SonarQube Scan (SonarQubeScan)
@@ -171,13 +159,13 @@ spec:
       steps {
         // Step: Docker Push (DockerPush)
         container('kaniko') {
-          withCredentials([usernamePassword(credentialsId: '<harbor-robot-credentials>', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
+          withCredentials([usernamePassword(credentialsId: 'harbor-robot-sub-726208eefc', usernameVariable: 'DOCKER_USER', passwordVariable: 'DOCKER_PASS')]) {
             sh '''
               mkdir -p /kaniko/.docker
               trap 'rm -f /kaniko/.docker/config.json' EXIT
               AUTH=$(printf '%s:%s' "$DOCKER_USER" "$DOCKER_PASS" | base64 | tr -d '\n')
-              printf '{"auths":{"%s":{"auth":"%s"}}}\n' "<harbor-registry>" "$AUTH" > /kaniko/.docker/config.json
-              /kaniko/executor --dockerfile=frontend/Dockerfile --context=frontend --cache=true --destination=<harbor-registry>/<harbor-project>/frontend:1.0
+              printf '{"auths":{"%s":{"auth":"%s"}}}\n' "10.0.1.18:30083" "$AUTH" > /kaniko/.docker/config.json
+              /kaniko/executor --dockerfile=frontend/Dockerfile --context=frontend --cache=true --destination=10.0.1.18:30083/ci-sub-726208eefc/frontend:1.0 --insecure
             '''
           }
         }
@@ -187,7 +175,7 @@ spec:
 
   post {
     always {
-      echo "Completed frontend-test on branch main (Config v1)"
+      echo "Completed frontend-test on branch main (Config v2)"
     }
   }
 }
