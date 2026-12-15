@@ -2,7 +2,7 @@ apiVersion: v1
 kind: Service
 metadata:
   name: backend
-  namespace: default
+  namespace: flight-app
   labels:
     app.kubernetes.io/name: backend
     app.kubernetes.io/managed-by: argocd
