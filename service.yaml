@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: flightapp-frontend
+  namespace: flight-app
+  labels:
+    app.kubernetes.io/name: flightapp-frontend
+    app.kubernetes.io/managed-by: argocd
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: flightapp-frontend
+  ports:
+  - name: http
+    port: 30086
+    targetPort: 8080
+    protocol: TCP
