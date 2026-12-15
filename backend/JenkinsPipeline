@@ -1,5 +1,5 @@
 // ============================================================================
-// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v3)
+// Auto-Generated Jenkinsfile by Self-Service CI/CD PaaS (Config v4)
 // Command Templates: inline-commands.json (Direct Inline CLI Execution)
 // Pipeline: backend (backend) | Mode: Multibranch | Branch: main
 // ============================================================================
@@ -60,7 +60,7 @@ spec:
   environment {
     APP_ENV = "production"
     IMAGE_NAME = "backend-flightapp"
-    IMAGE_TAG = "1.0.0"
+    IMAGE_TAG = "2.0.0"
     PIPELINE_NAME = "backend"
     PIPELINE_MODE = "Multibranch"
     TARGET_BRANCH = "main"
@@ -127,7 +127,7 @@ spec:
               trap 'rm -f /kaniko/.docker/config.json' EXIT
               AUTH=$(printf '%s:%s' "$DOCKER_USER" "$DOCKER_PASS" | base64 | tr -d '\n')
               printf '{"auths":{"%s":{"auth":"%s"}}}\n' "10.0.1.18:30083" "$AUTH" > /kaniko/.docker/config.json
-              /kaniko/executor --dockerfile=backend/Dockerfile --context=backend --cache=true --destination=10.0.1.18:30083/ci-sub-726208eefc/backend-flightapp:1.0.0 --insecure
+              /kaniko/executor --dockerfile=backend/Dockerfile --context=backend --cache=true --destination=10.0.1.18:30083/ci-sub-726208eefc/backend-flightapp:2.0.0 --insecure
             '''
           }
         }
@@ -137,7 +137,7 @@ spec:
 
   post {
     always {
-      echo "Completed backend on branch main (Config v3)"
+      echo "Completed backend on branch main (Config v4)"
     }
   }
 }
