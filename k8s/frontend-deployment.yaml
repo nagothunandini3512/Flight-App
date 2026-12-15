@@ -24,7 +24,7 @@ spec:
         runAsNonRoot: false
       containers:
       - name: flightapp-frontend
-        image: 10.0.1.18:30083/ci-sub-726208eefc/frontend-flightapp:1.0.0
+        image: 10.0.1.18:30083/ci-sub-726208eefc/frontend-flightapp:2.0.0
         imagePullPolicy: IfNotPresent
         securityContext:
           allowPrivilegeEscalation: false
