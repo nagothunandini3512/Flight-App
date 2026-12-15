@@ -13,5 +13,5 @@ spec:
   ports:
   - name: http
     port: 30089
-    targetPort: 80
+    targetPort: 8000
     protocol: TCP
