@@ -3,53 +3,105 @@ kind: Deployment
 metadata:
   name: backend
   namespace: flight-app
-  labels: &id001
+  labels:
     app.kubernetes.io/name: backend
     app.kubernetes.io/managed-by: argocd
+
 spec:
-  replicas: 2
+  replicas: 1
+
   selector:
     matchLabels:
       app.kubernetes.io/name: backend
+
   strategy:
-    type: RollingUpdate
-    rollingUpdate:
-      maxSurge: 25%
-      maxUnavailable: 25%
+    type: Recreate
+
   template:
     metadata:
-      labels: *id001
+      labels:
+        app.kubernetes.io/name: backend
+        app.kubernetes.io/managed-by: argocd
+
     spec:
-      containers:
-      - name: backend
-        image: 10.0.1.18:30083/ci-sub-726208eefc/backend-flightapp:2.0.0
-        imagePullPolicy: IfNotPresent
-        ports:
-        - name: http
-          containerPort: 8000
-          protocol: TCP
-        resources:
-          requests:
-            cpu: 200m
-            memory: 256Mi
-          limits:
-            cpu: 1000m
-            memory: 1Gi
-        livenessProbe:
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 3
-          failureThreshold: 3
-          httpGet:
-            path: /healthz
-            port: 80
-        readinessProbe:
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 3
-          failureThreshold: 3
-          httpGet:
-            path: /ready
-            port: 80
       imagePullSecrets:
-      - name: harbor-pull-secret
+        - name: harbor-pull-secret
+
+      containers:
+        - name: backend
+          image: 10.0.1.18:30083/ci-sub-726208eefc/backend-flightapp:2.0.0
+          imagePullPolicy: IfNotPresent
+
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+
+          env:
+            - name: ENV_NAME
+              value: "prod"
+
+            - name: DEBUG
+              value: "False"
+
+            - name: DJANGO_LOG_LEVEL
+              value: "INFO"
+
+            - name: ALLOWED_HOSTS
+              value: "localhost,127.0.0.1,10.0.1.6,backend,backend.flight-app.svc.cluster.local"
+
+            - name: CSRF_TRUSTED_ORIGINS
+              value: "http://10.0.1.6:30086,http://10.0.1.6:30089"
+
+            - name: CORS_ALLOWED_ORIGINS
+              value: "http://10.0.1.6:30086"
+
+            - name: SQL_DATABASE
+              value: "flight_app"
+
+            - name: SQL_HOST
+              value: "flight-postgres-rw"
+
+            - name: SQL_PORT
+              value: "5432"
+
+            - name: SQL_USER
+              valueFrom:
+                secretKeyRef:
+                  name: flight-postgres-app
+                  key: username
+
+            - name: SQL_PASSWORD
+              valueFrom:
+                secretKeyRef:
+                  name: flight-postgres-app
+                  key: password
+
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: "1"
+              memory: 1Gi
+
+          startupProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 60
+
+          readinessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 5
+            timeoutSeconds: 3
+            failureThreshold: 3
+
+          livenessProbe:
+            tcpSocket:
+              port: http
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
