@@ -20,8 +20,6 @@ spec:
     metadata:
       labels: *id001
     spec:
-      securityContext:
-        runAsNonRoot: true
       containers:
       - name: backend
         image: 10.0.1.18:30083/ci-sub-726208eefc/backend-flightapp:2.0.0
