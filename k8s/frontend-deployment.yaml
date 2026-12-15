@@ -3,62 +3,73 @@ kind: Deployment
 metadata:
   name: flightapp-frontend
   namespace: flight-app
-  labels: &id001
+  labels:
     app.kubernetes.io/name: flightapp-frontend
     app.kubernetes.io/managed-by: argocd
+
 spec:
   replicas: 2
+
   selector:
     matchLabels:
       app.kubernetes.io/name: flightapp-frontend
+
   strategy:
     type: RollingUpdate
     rollingUpdate:
       maxSurge: 25%
       maxUnavailable: 25%
+
   template:
     metadata:
-      labels: *id001
+      labels:
+        app.kubernetes.io/name: flightapp-frontend
+        app.kubernetes.io/managed-by: argocd
+
     spec:
       securityContext:
         runAsNonRoot: false
+
       containers:
-      - name: flightapp-frontend
-        image: 10.0.1.18:30083/ci-sub-726208eefc/frontend-flightapp:2.0.0
-        imagePullPolicy: IfNotPresent
-        securityContext:
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: false
-          runAsNonRoot: false
-          capabilities:
-            drop:
-            - ALL
-        ports:
-        - name: http
-          containerPort: 8080
-          protocol: TCP
-        resources:
-          requests:
-            cpu: 200m
-            memory: 256Mi
-          limits:
-            cpu: 1000m
-            memory: 1Gi
-        livenessProbe:
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 3
-          failureThreshold: 3
-          httpGet:
-            path: /healthz
-            port: 8080
-        readinessProbe:
-          initialDelaySeconds: 15
-          periodSeconds: 10
-          timeoutSeconds: 3
-          failureThreshold: 3
-          httpGet:
-            path: /ready
-            port: 8080
+        - name: flightapp-frontend
+          image: 10.0.1.18:30083/ci-sub-726208eefc/frontend-flightapp:2.0.0
+          imagePullPolicy: IfNotPresent
+
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: false
+            runAsNonRoot: false
+
+          ports:
+            - name: http
+              containerPort: 80
+              protocol: TCP
+
+          resources:
+            requests:
+              cpu: 200m
+              memory: 256Mi
+            limits:
+              cpu: 1000m
+              memory: 1Gi
+
+          livenessProbe:
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+
+          readinessProbe:
+            initialDelaySeconds: 15
+            periodSeconds: 10
+            timeoutSeconds: 3
+            failureThreshold: 3
+            httpGet:
+              path: /
+              port: http
+
       imagePullSecrets:
-      - name: harbor-pull-secret
+        - name: harbor-pull-secret
