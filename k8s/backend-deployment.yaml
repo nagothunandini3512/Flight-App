@@ -2,7 +2,7 @@ apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: backend
-  namespace: default
+  namespace: flight-app
   labels: &id001
     app.kubernetes.io/name: backend
     app.kubernetes.io/managed-by: argocd
